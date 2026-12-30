@@ -4,7 +4,20 @@ Plan Bermuda rotations with your squad, compare sightlines in 3D and inspect
 cover from 50 fixed panoramic viewpoints. The atlas, terrain, visual catalogue
 and GRIZZLY BEARS artwork are included. The app works offline after setup.
 
-## Run on Windows x64
+## Install on Windows x64
+
+**[Download BearTactix v1.0 for Windows (1.12 GB)](https://github.com/becomeadevloper/BearTactix/releases/download/v1.0/BearTactix-v1.0-Windows-x64-Setup.exe)**
+
+Run the EXE and click **Install**. The app opens automatically. The offline
+installer includes the atlas and Microsoft WebView2 runtime. Use Windows 11
+x64 or Windows 10 22H2 x64 with WebGL 2 support. This installer is unsigned.
+See the [release notes and checksum](https://github.com/becomeadevloper/BearTactix/releases/tag/v1.0)
+for verification and system requirements.
+
+## Build from source on Windows x64
+
+To create a setup EXE, see the [offline installer build instructions](desktop/INSTALLER.md).
+To build only the desktop application, follow the steps below.
 
 1. Download the repository using **Code > Download ZIP** and extract it fully,
    or clone it with Git. Keep the entire `viewer` folder together.
