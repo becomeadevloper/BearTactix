@@ -1,0 +1,40 @@
+name: Verify Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-windows.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Rebuild offline viewer
+        shell: pwsh
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { throw 'npm ci failed' }
+          npm run build
+          if ($LASTEXITCODE) { throw 'Viewer build failed' }
+          git -c core.autocrlf=true diff --exit-code -- viewer/map.js viewer/inter.woff2 viewer/plex.woff2
+          if ($LASTEXITCODE) { throw 'Viewer differs from committed sources' }
+      - name: Build unsigned desktop host and setup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'innosetup.zip'
+          $compiler = Join-Path $env:RUNNER_TEMP 'compiler'
+          Invoke-WebRequest 'https://api.nuget.org/v3-flatcontainer/tools.innosetup/6.7.3/tools.innosetup.6.7.3.nupkg' -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne 'F780898E402FF80612CC8D9FCB8C6E02932BD1CB4C900FFDAA31F9341CFB49F4') {throw 'Compiler checksum mismatch'}
+          Expand-Archive $zip -DestinationPath $compiler
+          & ./desktop/Build-Installer.ps1 -Compiler "$compiler/tools/ISCC.exe"
+          if (!(Test-Path desktop/.build/BearTactix-v1.0-Windows-x64-Setup.exe)) {throw 'Missing installer'}
+          Get-Content desktop/.build/SHA256SUMS.txt
+          Get-FileHash BearTactix.exe
+      # No publishing, signing requests, or retained binary artifacts in this verification job.
