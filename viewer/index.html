@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="24.png"><title>BearTactix</title><link rel="stylesheet" href="style.css"></head><body>
+<header><button id="menu" title="Toggle panel (B)"></button><img class="bear brandIcon" src="24.png" alt="Grizzly Bears" draggable="false"><div class="brand">Bear<span>Tactix</span><small>TACTICAL COMMAND</small></div><b class="divider"></b><button id="strategy"></button><small id="saved"></small><div class="grow"></div><button id="undo" title="Undo"></button><button id="redo" title="Redo"></button><button id="help" title="Shortcuts"></button><button id="present" class="gold"></button></header>
+<main><aside><nav></nav><section id="panel"></section><footer><i></i> LOCAL ONLY <span>BERMUDA / 01</span></footer></aside>
+<article><link rel="stylesheet" href="terrain.css"><link rel="stylesheet" href="street.css">
+<div id="map" tabindex="0"></div>
+<canvas id="terrain" tabindex="0" aria-label="Bermuda 3D surface. Drag to pan, right drag to orbit." hidden></canvas>
+<canvas id="ink"></canvas><div id="tools"></div><div id="zoom"></div>
+<div id="pins"></div>
+<link rel="stylesheet" href="catalogue.css"><button id="browse" title="Browse compounds and saved callouts"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6"/><rect x="12" y="2" width="6" height="6"/><rect x="2" y="12" width="6" height="6"/><rect x="12" y="12" width="6" height="6"/></svg>Catalogue</button>
+<div id="modes" role="group" aria-label="Map view"><button id="two" aria-pressed="true" class="active" title="Tactical map (T)">2D</button><button id="three" aria-pressed="false" title="Terrain (T)">3D</button><button id="streetMode" aria-pressed="false" title="Street viewpoints (J)">Street</button></div>
+<section id="street" hidden>
+ <canvas id="sphere" tabindex="0" aria-label="Panorama. Drag to look around and scroll to zoom."></canvas>
+ <div id="tags"></div>
+ <div class="glass site"><small id="regionName"></small><strong id="siteName"></strong><span id="sitePos"></span></div>
+ <div class="glass look"><span id="heading"></span><span id="lens"></span></div>
+ <div class="glass mini"><canvas id="localMap" width="440" height="300" aria-label="Local map, north up"></canvas><small>CAMERA JUMPS &nbsp; / &nbsp; NORTH UP</small></div>
+ <div class="streetBottom"><div id="steps" class="glass"></div>
+ <div class="glass commands"><button id="wider" title="Zoom out">−</button><button id="tighter" title="Zoom in">+</button><button id="recenter">Reset</button><button id="pinIt" class="gold">+ Callout</button><button id="exitStreet">Exit</button></div></div>
+ <span id="loading" role="status"></span>
+</section>
+<div id="surfaceNote" hidden><b>Surface model</b><span id="density"></span> · <span id="lod"></span><small>Measured hits · interpolated mesh</small></div>
+<div id="helm" hidden>
+ <div class="bearingRow"><button id="turnL" title="Turn left [">‹</button><button id="north" title="North up"><svg id="needle" viewBox="0 0 20 20"><path d="M10 1L17 18 10 14 3 18Z" fill="#f7bd54"/></svg><span id="bearing"></span></button><button id="turnR" title="Turn right ]">›</button>
+ <button id="orbitDrag" aria-pressed="false" title="Switch left drag between orbit and pan">Orbit</button><button id="camDetails" title="Tilt and elevation">⚙</button></div>
+ <div id="optics">
+ <label>Tilt<input id="pitch" type="range" min="0" max="70" step="1" value="46"><output id="pitchOut"></output></label>
+ <label>Relief<input id="gain" type="range" min="0.5" max="3" step="0.1" value="1"><output id="gainOut"></output></label>
+ <button id="defaultCam">Reset camera</button><small>Drag to pan · Right drag to orbit</small>
+ </div>
+</div>
+<div id="read"><span id="pos"></span><span id="scale"></span></div><div id="hint"></div><div id="plot" hidden></div><div id="notice" hidden></div><div id="show" hidden></div><img id="teamSeal" src="24.png" alt="" aria-hidden="true" draggable="false"></article></main>
+<dialog><form method="dialog"><button value="close" class="x">×</button><div id="content"></div></form></dialog>
+<dialog id="library"><div class="libHead"><div><small>BearTactix &nbsp; / &nbsp; BERMUDA</small><h2>Compound catalogue</h2></div><button id="hideLibrary" aria-label="Close catalogue">×</button></div>
+<div class="filters"><input id="find" aria-label="Search catalogue" placeholder="Search places, cover, your notes…"><select id="kindFilter" aria-label="Category"><option value="">All categories</option></select><select id="areaFilter" aria-label="Area"><option value="">All areas</option></select><button id="clearFilters">Clear</button></div>
+<div class="results"><b id="matchCount"></b> · Fixed cameras only. Links do not verify walkable paths or indoor access.</div>
+<div id="cards"></div></dialog>
+<input type="file" id="file" accept=".json" hidden><link rel="stylesheet" href="desktop.css"><script src="map.js"></script></body></html>
+

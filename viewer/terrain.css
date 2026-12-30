@@ -1,0 +1,42 @@
+#terrain{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:grab;background:radial-gradient(ellipse at 50% 56%,#26353c,#0d161c 78%)}
+#terrain:active{cursor:grabbing}.scene3 #map{visibility:hidden}
+#modes,#helm,#surfaceNote{position:absolute;background:#131a20f2;border:1px solid #424b51;border-radius:11px;box-shadow:0 4px 16px #0003;padding:5px}
+#modes{top:16px;left:16px;display:flex;gap:3px}
+#modes button{font:600 14px Inter;min-width:42px;height:38px}
+#helm{bottom:56px;left:14px;width:226px;padding:9px}
+.bearingRow{display:flex;gap:4px;align-items:center}
+#helm button{padding:6px;min-height:32px}
+#helm #turnL,#helm #turnR{font:20px/1 Inter;width:27px;padding:3px}
+#north{width:66px;gap:4px;font:11px Mono}
+#needle{width:15px;height:15px}
+#helm #orbitDrag{font-size:12px;flex:1}
+#camDetails{display:none}
+#optics{padding:10px 2px 0}
+#optics label{display:grid;grid-template-columns:44px 1fr 36px;align-items:center;font-size:12px;margin:4px 0}
+#optics input{width:100%;height:22px;padding:0;accent-color:var(--a)}
+#optics output{color:var(--a);text-align:right;font:11px Mono}
+#optics small,#surfaceNote small{display:block;font:10px Inter;margin-top:6px;color:#c0cdd3}
+#defaultCam{width:100%;margin-top:5px;font-size:11px}
+#surfaceNote{top:16px;right:16px;padding:9px 12px;font:10px Mono;color:#b6c8d0;pointer-events:none}
+#surfaceNote b{font:600 11px Inter;color:#ffcd76;display:inline-block;margin-right:8px}
+#surfaceNote small{margin-top:4px}
+.scene3 #hint:not(:empty){bottom:106px}
+@media(max-width:1350px){#surfaceNote{top:82px}}
+@media(max-width:1060px){#modes{top:82px}}
+@media(max-width:850px),(max-height:620px){
+ #modes{left:9px;top:74px}#modes button{height:31px;min-width:36px;padding:5px;font-size:12px}
+ #surfaceNote{right:8px;top:74px;padding:7px;font-size:9px}#surfaceNote b{font-size:10px}
+ #helm{left:8px;bottom:54px;padding:5px}
+ #camDetails{display:flex}
+ #helm:not(.expanded) #optics{display:none}
+ #optics small{display:none}
+ .scene3 #notice{top:136px}
+ .scene3 #hint:not(:empty){bottom:119px;left:8px;transform:none}
+}
+@media(max-width:360px){#surfaceNote b{display:none}}
+#plot,#hint,#notice{z-index:3}
+#modes .active,#helm .active{background:var(--a);color:#191b1d}
+#helm:has(~ #hint:not(:empty)) #optics{display:none}
+@media(max-width:850px){.scene3 #surfaceNote small{font-size:9px}.scene3 #read{font-size:9px}}
+@media(max-width:405px){.scene3 #scale{display:none}}
+

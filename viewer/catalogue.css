@@ -1,0 +1,29 @@
+#browse{position:absolute;left:198px;top:16px;height:50px;padding:0 13px;background:#12191ff2;color:#f7bd54;z-index:8;border-radius:11px}
+#browse:hover{border-color:#f7bd54}
+.meeting #browse{display:none}
+#library{width:min(1200px,96vw);height:min(940px,93dvh);max-width:none;max-height:none;padding:22px;background:#10161b;overflow:hidden}
+#library[open]{display:flex;flex-direction:column;gap:13px}
+.libHead,.results,.filters{display:flex;align-items:center;gap:10px}
+.libHead{justify-content:space-between}.libHead small,.results b{color:#f7bd54}
+.libHead h2{margin:6px 0 0;font-size:24px}
+#hideLibrary{font-size:21px;width:38px;height:38px}
+.filters>*{height:41px;margin:0}.filters input{flex:1}.filters select{width:172px}
+.results{display:block;color:#a7bdc7;font-size:12px;line-height:1.45}
+#cards{display:grid;gap:14px;min-height:0;grid-auto-rows:max-content;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(247px,1fr));align-content:start;padding-right:5px}
+.card{background:#1c242a;border:1px solid #303f49;border-radius:11px;overflow:hidden;padding:0 13px 13px;display:flex;flex-direction:column;min-width:0}
+.card .preview{padding:0;display:block;flex:none;height:auto;aspect-ratio:600/338;width:calc(100% + 26px);border:0;margin:0 -13px 14px;position:relative;overflow:hidden;border-radius:0}
+.preview img{display:block;width:100%;aspect-ratio:600/338;transition:transform .18s}
+.preview:hover img{transform:scale(1.04)}
+.preview span{position:absolute;left:10px;bottom:10px;background:#0d151ce6;color:#fff;font:11px Mono;padding:6px 8px;border-radius:5px}
+.card small{color:#6fdecf;font:11px Inter}.card strong{font-size:16px;margin:6px 0}
+.card p{font-size:12px;line-height:1.45;color:#b6c6cf;flex:1;margin:0 0 14px}
+.card .gold{flex:1}.card button.jumpNote{margin-top:6px;justify-content:flex-start;color:#f7bd54;overflow-wrap:anywhere}
+#steps{max-width:min(58vw,720px);overflow-x:auto;scrollbar-width:thin}
+#steps button{flex-shrink:0}
+#pins button{width:30px;height:26px;font-size:10px}
+#pins button b:before{left:7px}
+@media(max-width:1440px){body:not(.walk) #browse{left:16px;top:78px;height:38px}}
+@media(max-width:1060px){body:not(.walk) #browse{left:191px;top:80px;height:50px}#surfaceNote{display:none}}
+@media(max-width:900px){#browse,.walk #browse,body:not(.walk) #browse{left:172px;top:74px;height:43px;padding:0 10px}.walk #browse{top:9px}#browse svg{display:none}#steps{max-width:94vw}#steps .long{display:none}}
+@media(max-width:650px){#library{padding:13px;gap:8px}.libHead h2{font-size:19px}.filters{display:grid;grid-template-columns:1fr 1fr 56px;gap:6px}.filters #find{grid-column:1/-1}.filters select{width:100%;font-size:11px;padding:4px}.filters>*{height:34px}#cards{grid-template-columns:1fr}.walk #browse{left:158px}.look{padding:6px}.results{font-size:11px}}
+@media(max-width:360px){.walk .look{top:60px}}

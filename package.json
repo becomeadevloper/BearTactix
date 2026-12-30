@@ -1,0 +1,20 @@
+{
+  "name": "beartactix",
+  "version": "1.0.0",
+  "description": "Offline Bermuda tactical planner for Windows",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "esbuild": "^0.25.12",
+    "lucide": "^0.562.0",
+    "ol": "^10.7.0"
+  }
+}

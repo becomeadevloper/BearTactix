@@ -1,0 +1,53 @@
+#pins,#tags,#street,#sphere{position:absolute;inset:0;width:100%;height:100%}
+#pins,#tags{pointer-events:none;overflow:hidden}
+#pins button,#tags button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%)}
+#pins button{padding:0;border:2px solid #101820;background:#69dfd1;color:#11191b;border-radius:50%;width:24px;height:24px;font:700 12px Inter;box-shadow:0 0 0 1px #ffffff77}
+#pins button b{position:absolute;width:100%;height:100%;pointer-events:none}
+#pins button b:before{content:"";position:absolute;bottom:100%;left:4px;border:6px solid transparent;border-bottom:10px solid #69dfd1}
+#pins button.current{background:#ffc35c}
+#pins button.current b:before{border-bottom-color:#ffc35c}
+#pins button:hover{outline:3px solid white}
+#street{background:#10181c;z-index:7;overflow:hidden;user-select:none}
+#sphere{touch-action:none;outline:none;cursor:grab}
+#sphere:active{cursor:grabbing}
+#street.mark #sphere{cursor:crosshair}
+#modes{z-index:2}
+.walk #modes{z-index:8;left:18px;top:16px}
+.walk aside,.walk #tools,.walk #helm,.walk #show,.walk #surfaceNote,.walk #pins,.walk #zoom,.walk #read,.walk #hint,.walk #ink{display:none}
+.walk #notice{z-index:10;top:24%}
+.walk #two.active,.walk #three.active{background:#20262b;color:white;border-color:#363d43}
+.glass{background:#10181ef2;border:1px solid #52616a9c;box-shadow:0 5px 18px #0003;border-radius:12px;display:flex;gap:6px;align-items:center;padding:6px}
+.site,.look,.mini,.streetBottom,#loading{position:absolute}
+.site{top:80px;left:18px;align-items:flex-start;flex-direction:column;padding:14px 17px;gap:6px;pointer-events:none}
+.site strong{font-size:18px}
+.site small,.mini small{color:var(--a);letter-spacing:.7px;font-size:10px}
+.site span,.look span{font:11px Mono;color:#d4dfe2}
+.look{top:16px;right:18px;padding:13px;gap:13px;pointer-events:none}
+.look #heading{color:#77ebd8}
+.mini{bottom:18px;left:18px;flex-direction:column}
+.mini small{color:#c2d2da;padding:3px}
+#localMap{width:220px;height:150px;cursor:pointer;border-radius:7px}
+.streetBottom{bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:9px;justify-items:center}
+.streetBottom button{height:38px;white-space:nowrap;padding:8px 12px}
+#steps button{font:12px Inter;gap:7px}
+#steps button span{color:#8cddcf;font:11px Mono}
+#steps button.active,#steps button.active:hover{background:#ffc35c;color:#191c20}
+#steps button.active span{color:#222}
+#tags button{background:#131c22eb;border-color:var(--tag);color:white;font-size:12px;padding:7px 10px;max-width:190px;overflow-wrap:anywhere;box-shadow:0 3px 12px #0004}
+#tags button:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tag);flex:none}
+#tags button.hop{border-radius:22px;color:#96f4e5;border-color:#96f4e5}
+#loading{top:50%;left:50%;transform:translate(-50%,-50%);padding:12px;background:#111c;border-radius:8px}
+#loading:empty{display:none}
+@media(max-width:1060px){#modes{top:80px}}
+@media(max-width:900px){
+ .mini{left:9px;bottom:125px;padding:4px}
+ #localMap{width:132px;height:90px}.mini small{font-size:8px;letter-spacing:0}
+ .streetBottom{bottom:8px;gap:4px}
+ .streetBottom button{height:34px;padding:7px 9px;font-size:12px}
+ #steps button{font-size:11px;gap:4px}
+ .walk #modes{left:9px;top:9px}.site{left:9px;top:62px;padding:9px;gap:3px}.site strong{font-size:14px}.site span{font-size:10px}
+ .look{top:9px;right:8px;padding:8px;gap:4px;flex-direction:column}
+ #surfaceNote b{display:none}
+}
+@media(max-width:560px){#surfaceNote{display:none}#steps button{padding:5px 7px}#steps .long{display:none}.site{top:58px}.look span{font-size:10px}}
+@media(max-height:550px){.mini{display:none}.site{top:68px}.site span,.site small{display:none}}

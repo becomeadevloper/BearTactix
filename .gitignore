@@ -1,0 +1,13 @@
+node_modules/
+*.exe
+*.pdb
+*.user
+.env
+.env.*
+*.log
+WebView2.zip
+TestProfile/
+CheckProfile/
+/desktop/.build/
+/*.dll
+/WebView2-*.txt
